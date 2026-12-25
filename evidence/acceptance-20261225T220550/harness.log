@@ -1,0 +1,17 @@
+[2026-12-25T22:23:48.279Z] Workspace: /tmp/pi-dialectic-demo-3XCFVA
+[2026-12-25T22:23:48.280Z] Evidence: /home/erikg/pi-dialectic/evidence/acceptance-20261225T220550
+[2026-12-25T22:23:48.281Z] Crash point: after-spawn
+[2026-12-25T22:23:48.281Z] Model: lunaroute/glm-5.3; auditor: lunaroute/deepseek-4.1-flash-1214; dialectician: lunaroute/deepseek-4.1-flash-1214
+[2026-12-25T22:23:49.787Z] [run1] no run
+[2026-12-25T22:23:59.328Z] [run1] ready sessionId=dialectic-demo-20261225T222348 sessionFile=/tmp/pi-dialectic-demo-3XCFVA/.pi/sessions/2026-12-25T22-23-48-537Z_dialectic-demo-20261225T222348.jsonl
+[2026-12-25T22:23:59.462Z] [run1] prompt response success=true disposition=handled
+[2026-12-25T22:24:00.295Z] [run1] d-20261225T222359-c6c974c6 status=running activeStage=1 stages=1:active(my3k54eu-iy43ul) recovery=0
+[2026-12-25T22:24:16.801Z] [run1] d-20261225T222359-c6c974c6 status=transitioning activeStage=2 stages=1:transitioning(my3k54eu-iy43ul)/approved recovery=0
+[2026-12-25T22:24:26.063Z] [run1] pi exited code=null signal=SIGKILL
+[2026-12-25T22:24:26.064Z] [run1] crashed at crash point; persisted state: d-20261225T222359-c6c974c6 status=transitioning activeStage=2 stages=1:done(my3k54eu-iy43ul)/approved,2:spawn_requested recovery=0
+[2026-12-25T22:24:27.570Z] [run2] d-20261225T222359-c6c974c6 status=transitioning activeStage=2 stages=1:done(my3k54eu-iy43ul)/approved,2:spawn_requested recovery=0
+[2026-12-25T22:24:30.571Z] [run2] d-20261225T222359-c6c974c6 status=running activeStage=2 stages=1:done(my3k54eu-iy43ul)/approved,2:active(my3k5oxd-fl9qjj) recovery=2
+[2026-12-25T22:24:35.966Z] [run2] ready sessionId=dialectic-demo-20261225T222348 sessionFile=/tmp/pi-dialectic-demo-3XCFVA/.pi/sessions/2026-12-25T22-23-48-537Z_dialectic-demo-20261225T222348.jsonl
+[2026-12-25T22:24:39.574Z] [run2] d-20261225T222359-c6c974c6 status=running activeStage=2 stages=1:done(my3k54eu-iy43ul)/approved,2:active(my3k5oxd-fl9qjj) recovery=3
+[2026-12-25T22:25:34.491Z] [run2] terminal state reached: d-20261225T222359-c6c974c6 status=complete activeStage=2 stages=1:done(my3k54eu-iy43ul)/approved,2:done(my3k5oxd-fl9qjj)/approved recovery=3
+[2026-12-25T22:25:34.745Z] [run2] pi exited code=0 signal=null

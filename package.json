@@ -1,0 +1,53 @@
+{
+  "name": "pi-dialectic",
+  "version": "0.1.0",
+  "description": "Autonomous dialectical chains of independently audited pi-goal-x goals, with crash-safe transitions and recovery.",
+  "license": "MIT",
+  "author": "pi-dialectic contributors",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ekg/pi-dialectic.git"
+  },
+  "homepage": "https://github.com/ekg/pi-dialectic#readme",
+  "bugs": {
+    "url": "https://github.com/ekg/pi-dialectic/issues"
+  },
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pi-extension",
+    "pi-goal-x",
+    "goal",
+    "dialectic",
+    "autonomous",
+    "audit"
+  ],
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "files": [
+    "src",
+    "docs",
+    "scripts",
+    "pi-dialectic.md",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "test:all": "node --experimental-strip-types --test tests/*.test.ts tests/integration/*.test.ts",
+    "check": "node scripts/check.mjs",
+    "demo": "node scripts/e2e-demo.mjs"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

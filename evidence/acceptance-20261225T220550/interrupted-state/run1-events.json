@@ -1,0 +1,621 @@
+[
+  {
+    "at": "2026-12-25T22:23:51.463Z",
+    "type": "extension_ui_request",
+    "method": "setWidget"
+  },
+  {
+    "at": "2026-12-25T22:23:51.509Z",
+    "type": "extension_ui_request",
+    "method": "setWidget"
+  },
+  {
+    "at": "2026-12-25T22:23:51.509Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:23:51.509Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:23:52.884Z",
+    "type": "extension_ui_request",
+    "method": "setWidget"
+  },
+  {
+    "at": "2026-12-25T22:23:59.216Z",
+    "type": "extension_ui_request",
+    "method": "notify",
+    "message": "agent-comms: PeerLifecycle: refused 1732 record(s) of state from peer c097fde6883d: an agent is described by its own store or the coordinator, and a snapshot is bounded",
+    "notifyType": "error"
+  },
+  {
+    "at": "2026-12-25T22:23:59.320Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:23:59.325Z",
+    "type": "extension_ui_request",
+    "method": "notify",
+    "message": "Agent Comms: connected",
+    "notifyType": "info"
+  },
+  {
+    "at": "2026-12-25T22:23:59.327Z",
+    "type": "response",
+    "command": "get_commands",
+    "success": true,
+    "data": {
+      "count": 79,
+      "hasDialectic": true
+    }
+  },
+  {
+    "at": "2026-12-25T22:23:59.327Z",
+    "type": "response",
+    "command": "get_commands",
+    "success": true,
+    "data": {
+      "count": 79,
+      "hasDialectic": true
+    }
+  },
+  {
+    "at": "2026-12-25T22:23:59.328Z",
+    "type": "response",
+    "command": "get_state",
+    "success": true,
+    "data": {
+      "sessionId": "dialectic-demo-20261225T222348",
+      "sessionFile": "/tmp/pi-dialectic-demo-3XCFVA/.pi/sessions/2026-12-25T22-23-48-537Z_dialectic-demo-20261225T222348.jsonl",
+      "isStreaming": false
+    }
+  },
+  {
+    "at": "2026-12-25T22:23:59.328Z",
+    "type": "ready",
+    "sessionId": "dialectic-demo-20261225T222348",
+    "sessionFile": "/tmp/pi-dialectic-demo-3XCFVA/.pi/sessions/2026-12-25T22-23-48-537Z_dialectic-demo-20261225T222348.jsonl"
+  },
+  {
+    "at": "2026-12-25T22:23:59.346Z",
+    "type": "extension_ui_request",
+    "method": "notify",
+    "message": "Dialectic started: Read input.txt. Compute the greatest common divisor and least common multiple o… (d-20261225T222359-c6c974c6, 2 stages)",
+    "notifyType": "info"
+  },
+  {
+    "at": "2026-12-25T22:23:59.353Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:23:59.353Z",
+    "type": "extension_ui_request",
+    "method": "setWidget"
+  },
+  {
+    "at": "2026-12-25T22:23:59.364Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:23:59.366Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:23:59.366Z",
+    "type": "extension_ui_request",
+    "method": "setWidget"
+  },
+  {
+    "at": "2026-12-25T22:23:59.366Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:23:59.401Z",
+    "type": "extension_ui_request",
+    "method": "notify",
+    "message": "● Goal running\n├─ ⟡ <!-- pi-dialectic run=d-20261225T222359-c6c974c6 stage=1 -->\n└─ auto-continue on\nBudget: none",
+    "notifyType": "info"
+  },
+  {
+    "at": "2026-12-25T22:23:59.401Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:23:59.401Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:23:59.401Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:23:59.401Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:23:59.404Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:23:59.410Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:23:59.410Z",
+    "type": "agent_start"
+  },
+  {
+    "at": "2026-12-25T22:23:59.410Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:23:59.410Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:23:59.413Z",
+    "type": "message_end",
+    "role": "system"
+  },
+  {
+    "at": "2026-12-25T22:23:59.413Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:23:59.413Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:23:59.413Z",
+    "type": "message_end",
+    "role": "custom"
+  },
+  {
+    "at": "2026-12-25T22:23:59.459Z",
+    "type": "extension_ui_request",
+    "method": "notify",
+    "message": "Dialectic stage 1 started as goal my3k54eu-iy43ul.",
+    "notifyType": "info"
+  },
+  {
+    "at": "2026-12-25T22:23:59.460Z",
+    "type": "extension_ui_request",
+    "method": "notify",
+    "message": "Dialectic run d-20261225T222359-c6c974c6 created.",
+    "notifyType": "info"
+  },
+  {
+    "at": "2026-12-25T22:23:59.462Z",
+    "type": "response",
+    "command": "prompt",
+    "success": true,
+    "data": {
+      "disposition": "handled"
+    }
+  },
+  {
+    "at": "2026-12-25T22:24:00.993Z",
+    "type": "message_end",
+    "role": "assistant",
+    "text": ""
+  },
+  {
+    "at": "2026-12-25T22:24:00.994Z",
+    "type": "tool_execution_start",
+    "tool": "read"
+  },
+  {
+    "at": "2026-12-25T22:24:01.007Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:01.007Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:01.007Z",
+    "type": "tool_execution_end",
+    "tool": "read"
+  },
+  {
+    "at": "2026-12-25T22:24:01.008Z",
+    "type": "message_end",
+    "role": "toolResult"
+  },
+  {
+    "at": "2026-12-25T22:24:01.009Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:01.012Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:01.012Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:01.012Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:01.012Z",
+    "type": "turn_end"
+  },
+  {
+    "at": "2026-12-25T22:24:01.014Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:01.014Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:03.526Z",
+    "type": "message_end",
+    "role": "assistant",
+    "text": "Input: 84, 36, 17, 29. Now computing and writing answer1.txt:\n\n- GCD(84, 36): 84 = 2²·3·7, 36 = 2²·3² → GCD = 2²·3 = **12**\n- LCM(84, 36) = (84 × 36) / 12 = 3024 / 12 = **252**\n- Sum: 84 + 36 + 17 + 29 = **166**"
+  },
+  {
+    "at": "2026-12-25T22:24:03.526Z",
+    "type": "tool_execution_start",
+    "tool": "write"
+  },
+  {
+    "at": "2026-12-25T22:24:03.530Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:03.530Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:03.531Z",
+    "type": "tool_execution_end",
+    "tool": "write"
+  },
+  {
+    "at": "2026-12-25T22:24:03.531Z",
+    "type": "message_end",
+    "role": "toolResult"
+  },
+  {
+    "at": "2026-12-25T22:24:03.531Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:03.535Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:03.535Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:03.535Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:03.535Z",
+    "type": "turn_end"
+  },
+  {
+    "at": "2026-12-25T22:24:03.536Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:03.536Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:04.183Z",
+    "type": "message_end",
+    "role": "assistant",
+    "text": "Verifying by reading it back:"
+  },
+  {
+    "at": "2026-12-25T22:24:04.183Z",
+    "type": "tool_execution_start",
+    "tool": "read"
+  },
+  {
+    "at": "2026-12-25T22:24:04.185Z",
+    "type": "tool_execution_end",
+    "tool": "read"
+  },
+  {
+    "at": "2026-12-25T22:24:04.185Z",
+    "type": "message_end",
+    "role": "toolResult"
+  },
+  {
+    "at": "2026-12-25T22:24:04.185Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:04.187Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:04.187Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:04.187Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:04.187Z",
+    "type": "turn_end"
+  },
+  {
+    "at": "2026-12-25T22:24:04.188Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:04.188Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:06.331Z",
+    "type": "message_end",
+    "role": "assistant",
+    "text": "Verified. Now writing the required discoveries note:"
+  },
+  {
+    "at": "2026-12-25T22:24:06.331Z",
+    "type": "tool_execution_start",
+    "tool": "write"
+  },
+  {
+    "at": "2026-12-25T22:24:06.333Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:06.333Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:06.333Z",
+    "type": "tool_execution_end",
+    "tool": "write"
+  },
+  {
+    "at": "2026-12-25T22:24:06.333Z",
+    "type": "message_end",
+    "role": "toolResult"
+  },
+  {
+    "at": "2026-12-25T22:24:06.333Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:06.336Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:06.336Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:06.336Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:06.336Z",
+    "type": "turn_end"
+  },
+  {
+    "at": "2026-12-25T22:24:06.338Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:06.338Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:07.535Z",
+    "type": "message_end",
+    "role": "assistant",
+    "text": ""
+  },
+  {
+    "at": "2026-12-25T22:24:07.535Z",
+    "type": "tool_execution_start",
+    "tool": "get_goal"
+  },
+  {
+    "at": "2026-12-25T22:24:07.542Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:07.542Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:07.542Z",
+    "type": "tool_execution_end",
+    "tool": "get_goal"
+  },
+  {
+    "at": "2026-12-25T22:24:07.543Z",
+    "type": "message_end",
+    "role": "toolResult"
+  },
+  {
+    "at": "2026-12-25T22:24:07.543Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:07.545Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:07.545Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:07.545Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:07.545Z",
+    "type": "turn_end"
+  },
+  {
+    "at": "2026-12-25T22:24:07.545Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:07.545Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:10.085Z",
+    "type": "message_end",
+    "role": "assistant",
+    "text": "No tasks in the goal tree — all requirements are satisfied. Requesting completion:"
+  },
+  {
+    "at": "2026-12-25T22:24:10.085Z",
+    "type": "tool_execution_start",
+    "tool": "update_goal"
+  },
+  {
+    "at": "2026-12-25T22:24:15.984Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:15.986Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:15.986Z",
+    "type": "tool_execution_end",
+    "tool": "update_goal"
+  },
+  {
+    "at": "2026-12-25T22:24:15.986Z",
+    "type": "message_end",
+    "role": "toolResult"
+  },
+  {
+    "at": "2026-12-25T22:24:15.987Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:15.990Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:15.990Z",
+    "type": "extension_ui_request",
+    "method": "notify",
+    "message": "Goal archived.\nFile: .pi/goals/archived/goal_2026122522241598_my3k54eu-iy43ul.md",
+    "notifyType": "info"
+  },
+  {
+    "at": "2026-12-25T22:24:15.990Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:15.990Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:15.990Z",
+    "type": "extension_ui_request",
+    "method": "setWidget"
+  },
+  {
+    "at": "2026-12-25T22:24:15.990Z",
+    "type": "turn_end"
+  },
+  {
+    "at": "2026-12-25T22:24:15.994Z",
+    "type": "agent_end"
+  },
+  {
+    "at": "2026-12-25T22:24:15.995Z",
+    "type": "message_end",
+    "role": "custom"
+  },
+  {
+    "at": "2026-12-25T22:24:15.995Z",
+    "type": "message_end",
+    "role": "custom"
+  },
+  {
+    "at": "2026-12-25T22:24:15.995Z",
+    "type": "agent_settled"
+  },
+  {
+    "at": "2026-12-25T22:24:25.963Z",
+    "type": "extension_ui_request",
+    "method": "notify",
+    "message": "Dialectic derivation complete (model): stage 2 — Independent Reconciliation of the Approved Arithmetic",
+    "notifyType": "info"
+  }
+]

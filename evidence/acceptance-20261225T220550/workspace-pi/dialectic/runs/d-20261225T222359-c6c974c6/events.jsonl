@@ -1,0 +1,16 @@
+{"v":1,"runId":"d-20261225T222359-c6c974c6","at":"2026-12-25T22:23:59.333Z","type":"run_created"}
+{"v":1,"runId":"d-20261225T222359-c6c974c6","at":"2026-12-25T22:23:59.335Z","type":"run_started","stage":1,"message":"Orchestration started with 2 stage(s)"}
+{"v":1,"runId":"d-20261225T222359-c6c974c6","at":"2026-12-25T22:23:59.378Z","type":"goal_spawn_requested","stage":1,"message":"create attempt 1"}
+{"v":1,"runId":"d-20261225T222359-c6c974c6","at":"2026-12-25T22:23:59.459Z","type":"goal_spawned","stage":1,"goalId":"my3k54eu-iy43ul","message":"attempt 1"}
+{"v":1,"runId":"d-20261225T222359-c6c974c6","at":"2026-12-25T22:24:15.997Z","type":"audit_recorded","stage":1,"goalId":"my3k54eu-iy43ul","message":"audit approved (lunaroute/deepseek-4.1-flash-1214)"}
+{"v":1,"runId":"d-20261225T222359-c6c974c6","at":"2026-12-25T22:24:15.997Z","type":"stage_goal_completed","stage":1,"goalId":"my3k54eu-iy43ul","message":"2026-12-25T22:24:15.983Z"}
+{"v":1,"runId":"d-20261225T222359-c6c974c6","at":"2026-12-25T22:24:16.003Z","type":"discoveries_captured","stage":1,"goalId":"my3k54eu-iy43ul","message":"fromDiscoveryFile=true findings=5 questions=1 evidence=0"}
+{"v":1,"runId":"d-20261225T222359-c6c974c6","at":"2026-12-25T22:24:25.962Z","type":"derivation_completed","stage":2,"message":"method=model attempts=1 title=Independent Reconciliation of the Approved Arithmetic"}
+{"v":1,"runId":"d-20261225T222359-c6c974c6","at":"2026-12-25T22:24:25.968Z","type":"goal_spawn_requested","stage":2,"message":"create attempt 1"}
+{"v":1,"runId":"d-20261225T222359-c6c974c6","at":"2026-12-25T22:24:29.102Z","type":"recovery","message":"startup: reconciling durable state"}
+{"v":1,"runId":"d-20261225T222359-c6c974c6","at":"2026-12-25T22:24:29.110Z","type":"goal_bound","stage":2,"goalId":"my3k5oxd-fl9qjj","message":"Adopted existing goal via active marker scan"}
+{"v":1,"runId":"d-20261225T222359-c6c974c6","at":"2026-12-25T22:24:29.113Z","type":"recovery","message":"adopted existing stage 2 goal my3k5oxd-fl9qjj by marker"}
+{"v":1,"runId":"d-20261225T222359-c6c974c6","at":"2026-12-25T22:24:39.163Z","type":"recovery","message":"startup: reconciling durable state"}
+{"v":1,"runId":"d-20261225T222359-c6c974c6","at":"2026-12-25T22:25:34.372Z","type":"audit_recorded","stage":2,"goalId":"my3k5oxd-fl9qjj","message":"audit approved (lunaroute/deepseek-4.1-flash-1214)"}
+{"v":1,"runId":"d-20261225T222359-c6c974c6","at":"2026-12-25T22:25:34.372Z","type":"stage_goal_completed","stage":2,"goalId":"my3k5oxd-fl9qjj","message":"2026-12-25T22:25:34.350Z"}
+{"v":1,"runId":"d-20261225T222359-c6c974c6","at":"2026-12-25T22:25:34.388Z","type":"run_completed","message":"completed 2 stage(s)"}

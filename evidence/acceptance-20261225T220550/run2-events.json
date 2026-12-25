@@ -1,0 +1,936 @@
+[
+  {
+    "at": "2026-12-25T22:24:28.776Z",
+    "type": "extension_ui_request",
+    "method": "setWidget"
+  },
+  {
+    "at": "2026-12-25T22:24:28.831Z",
+    "type": "extension_ui_request",
+    "method": "setWidget"
+  },
+  {
+    "at": "2026-12-25T22:24:28.831Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:28.831Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:29.115Z",
+    "type": "extension_ui_request",
+    "method": "notify",
+    "message": "Dialectic recovered stage 2: adopted goal my3k5oxd-fl9qjj without duplicating it.",
+    "notifyType": "info"
+  },
+  {
+    "at": "2026-12-25T22:24:30.174Z",
+    "type": "extension_ui_request",
+    "method": "setWidget"
+  },
+  {
+    "at": "2026-12-25T22:24:33.264Z",
+    "type": "extension_ui_request",
+    "method": "notify",
+    "message": "agent-comms: PeerLifecycle: refused 1732 record(s) of state from peer c097fde6883d: an agent is described by its own store or the coordinator, and a snapshot is bounded",
+    "notifyType": "error"
+  },
+  {
+    "at": "2026-12-25T22:24:33.709Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:33.723Z",
+    "type": "extension_ui_request",
+    "method": "notify",
+    "message": "Agent Comms: connected",
+    "notifyType": "info"
+  },
+  {
+    "at": "2026-12-25T22:24:33.723Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:33.723Z",
+    "type": "extension_ui_request",
+    "method": "setWidget"
+  },
+  {
+    "at": "2026-12-25T22:24:34.535Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:34.537Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:34.537Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:35.022Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:35.043Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:35.043Z",
+    "type": "agent_start"
+  },
+  {
+    "at": "2026-12-25T22:24:35.043Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:35.043Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:35.045Z",
+    "type": "message_end",
+    "role": "system"
+  },
+  {
+    "at": "2026-12-25T22:24:35.048Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:35.048Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:35.049Z",
+    "type": "message_end",
+    "role": "custom"
+  },
+  {
+    "at": "2026-12-25T22:24:35.114Z",
+    "type": "response",
+    "command": "get_commands",
+    "success": true,
+    "data": {
+      "count": 79,
+      "hasDialectic": true
+    }
+  },
+  {
+    "at": "2026-12-25T22:24:35.966Z",
+    "type": "response",
+    "command": "get_state",
+    "success": true,
+    "data": {
+      "sessionId": "dialectic-demo-20261225T222348",
+      "sessionFile": "/tmp/pi-dialectic-demo-3XCFVA/.pi/sessions/2026-12-25T22-23-48-537Z_dialectic-demo-20261225T222348.jsonl",
+      "isStreaming": true
+    }
+  },
+  {
+    "at": "2026-12-25T22:24:35.966Z",
+    "type": "ready",
+    "sessionId": "dialectic-demo-20261225T222348",
+    "sessionFile": "/tmp/pi-dialectic-demo-3XCFVA/.pi/sessions/2026-12-25T22-23-48-537Z_dialectic-demo-20261225T222348.jsonl"
+  },
+  {
+    "at": "2026-12-25T22:24:48.603Z",
+    "type": "message_end",
+    "role": "assistant",
+    "text": "Stage 2: building `reconciliation2.txt`. First, compute and independently recheck the input digests:"
+  },
+  {
+    "at": "2026-12-25T22:24:48.603Z",
+    "type": "tool_execution_start",
+    "tool": "bash"
+  },
+  {
+    "at": "2026-12-25T22:24:48.679Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:48.679Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:48.679Z",
+    "type": "tool_execution_end",
+    "tool": "bash"
+  },
+  {
+    "at": "2026-12-25T22:24:48.679Z",
+    "type": "message_end",
+    "role": "toolResult"
+  },
+  {
+    "at": "2026-12-25T22:24:48.681Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:48.684Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:48.684Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:48.684Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:48.684Z",
+    "type": "turn_end"
+  },
+  {
+    "at": "2026-12-25T22:24:48.687Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:48.687Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:59.757Z",
+    "type": "message_end",
+    "role": "assistant",
+    "text": "Digests match across both independent methods. Now writing `reconciliation2.txt` with a placeholder for the self-referential content digest (which will cover all lines above the final digest line):"
+  },
+  {
+    "at": "2026-12-25T22:24:59.757Z",
+    "type": "tool_execution_start",
+    "tool": "write"
+  },
+  {
+    "at": "2026-12-25T22:24:59.761Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:59.761Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:59.761Z",
+    "type": "tool_execution_end",
+    "tool": "write"
+  },
+  {
+    "at": "2026-12-25T22:24:59.761Z",
+    "type": "message_end",
+    "role": "toolResult"
+  },
+  {
+    "at": "2026-12-25T22:24:59.762Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:59.764Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:59.764Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:59.764Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:59.764Z",
+    "type": "turn_end"
+  },
+  {
+    "at": "2026-12-25T22:24:59.765Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:24:59.765Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:01.596Z",
+    "type": "message_end",
+    "role": "assistant",
+    "text": "Continuing stage 2: computing the digest of the reconciliation body (all lines above the final digest line) and updating the placeholder:"
+  },
+  {
+    "at": "2026-12-25T22:25:01.596Z",
+    "type": "tool_execution_start",
+    "tool": "bash"
+  },
+  {
+    "at": "2026-12-25T22:25:01.734Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:01.734Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:01.734Z",
+    "type": "tool_execution_end",
+    "tool": "bash"
+  },
+  {
+    "at": "2026-12-25T22:25:01.735Z",
+    "type": "message_end",
+    "role": "toolResult"
+  },
+  {
+    "at": "2026-12-25T22:25:01.735Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:01.738Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:01.738Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:01.738Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:01.738Z",
+    "type": "turn_end"
+  },
+  {
+    "at": "2026-12-25T22:25:01.739Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:01.739Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:06.194Z",
+    "type": "message_end",
+    "role": "assistant",
+    "text": "The python recheck had a bug — it only stripped the trailing newline, not the last (placeholder) line. Fixing:"
+  },
+  {
+    "at": "2026-12-25T22:25:06.194Z",
+    "type": "tool_execution_start",
+    "tool": "bash"
+  },
+  {
+    "at": "2026-12-25T22:25:06.278Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:06.278Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:06.278Z",
+    "type": "tool_execution_end",
+    "tool": "bash"
+  },
+  {
+    "at": "2026-12-25T22:25:06.278Z",
+    "type": "message_end",
+    "role": "toolResult"
+  },
+  {
+    "at": "2026-12-25T22:25:06.278Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:06.281Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:06.281Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:06.281Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:06.281Z",
+    "type": "turn_end"
+  },
+  {
+    "at": "2026-12-25T22:25:06.282Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:06.282Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:07.871Z",
+    "type": "message_end",
+    "role": "assistant",
+    "text": "Body digest confirmed by both methods. Now updating the placeholder in `reconciliation2.txt`:"
+  },
+  {
+    "at": "2026-12-25T22:25:07.872Z",
+    "type": "tool_execution_start",
+    "tool": "edit"
+  },
+  {
+    "at": "2026-12-25T22:25:07.885Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:07.885Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:07.885Z",
+    "type": "tool_execution_end",
+    "tool": "edit"
+  },
+  {
+    "at": "2026-12-25T22:25:07.885Z",
+    "type": "message_end",
+    "role": "toolResult"
+  },
+  {
+    "at": "2026-12-25T22:25:07.886Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:07.890Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:07.890Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:07.890Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:07.890Z",
+    "type": "turn_end"
+  },
+  {
+    "at": "2026-12-25T22:25:07.891Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:07.891Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:08.886Z",
+    "type": "message_end",
+    "role": "assistant",
+    "text": "Reading back the file to verify the written content:"
+  },
+  {
+    "at": "2026-12-25T22:25:08.886Z",
+    "type": "tool_execution_start",
+    "tool": "read"
+  },
+  {
+    "at": "2026-12-25T22:25:08.893Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:08.893Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:08.893Z",
+    "type": "tool_execution_end",
+    "tool": "read"
+  },
+  {
+    "at": "2026-12-25T22:25:08.893Z",
+    "type": "message_end",
+    "role": "toolResult"
+  },
+  {
+    "at": "2026-12-25T22:25:08.894Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:08.896Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:08.896Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:08.896Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:08.896Z",
+    "type": "turn_end"
+  },
+  {
+    "at": "2026-12-25T22:25:08.897Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:08.897Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:11.985Z",
+    "type": "message_end",
+    "role": "assistant",
+    "text": "Final verification pass — confirming the on-disk file's body digest matches the recorded value and all acceptance values hold:"
+  },
+  {
+    "at": "2026-12-25T22:25:11.985Z",
+    "type": "tool_execution_start",
+    "tool": "bash"
+  },
+  {
+    "at": "2026-12-25T22:25:12.043Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:12.043Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:12.043Z",
+    "type": "tool_execution_end",
+    "tool": "bash"
+  },
+  {
+    "at": "2026-12-25T22:25:12.043Z",
+    "type": "message_end",
+    "role": "toolResult"
+  },
+  {
+    "at": "2026-12-25T22:25:12.043Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:12.046Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:12.046Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:12.046Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:12.046Z",
+    "type": "turn_end"
+  },
+  {
+    "at": "2026-12-25T22:25:12.047Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:12.047Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:13.644Z",
+    "type": "message_end",
+    "role": "assistant",
+    "text": "The `FAIL` count of 1 needs checking — it's likely the \"No FAIL entries\" line itself:"
+  },
+  {
+    "at": "2026-12-25T22:25:13.644Z",
+    "type": "tool_execution_start",
+    "tool": "bash"
+  },
+  {
+    "at": "2026-12-25T22:25:13.691Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:13.691Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:13.691Z",
+    "type": "tool_execution_end",
+    "tool": "bash"
+  },
+  {
+    "at": "2026-12-25T22:25:13.691Z",
+    "type": "message_end",
+    "role": "toolResult"
+  },
+  {
+    "at": "2026-12-25T22:25:13.691Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:13.694Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:13.694Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:13.694Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:13.694Z",
+    "type": "turn_end"
+  },
+  {
+    "at": "2026-12-25T22:25:13.695Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:13.695Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:19.382Z",
+    "type": "message_end",
+    "role": "assistant",
+    "text": "Confirmed — the only `FAIL` occurrence is the phrase \"No FAIL entries\"; all 9 recorded comparisons are PASS. Writing the stage-2 discoveries note:"
+  },
+  {
+    "at": "2026-12-25T22:25:19.382Z",
+    "type": "tool_execution_start",
+    "tool": "write"
+  },
+  {
+    "at": "2026-12-25T22:25:19.385Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:19.385Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:19.385Z",
+    "type": "tool_execution_end",
+    "tool": "write"
+  },
+  {
+    "at": "2026-12-25T22:25:19.385Z",
+    "type": "message_end",
+    "role": "toolResult"
+  },
+  {
+    "at": "2026-12-25T22:25:19.386Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:19.390Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:19.390Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:19.390Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:19.390Z",
+    "type": "turn_end"
+  },
+  {
+    "at": "2026-12-25T22:25:19.391Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:19.391Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:21.687Z",
+    "type": "message_end",
+    "role": "assistant",
+    "text": ""
+  },
+  {
+    "at": "2026-12-25T22:25:21.687Z",
+    "type": "tool_execution_start",
+    "tool": "get_goal"
+  },
+  {
+    "at": "2026-12-25T22:25:21.700Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:21.700Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:21.700Z",
+    "type": "tool_execution_end",
+    "tool": "get_goal"
+  },
+  {
+    "at": "2026-12-25T22:25:21.700Z",
+    "type": "message_end",
+    "role": "toolResult"
+  },
+  {
+    "at": "2026-12-25T22:25:21.701Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:21.703Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:21.703Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:21.703Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:21.703Z",
+    "type": "turn_end"
+  },
+  {
+    "at": "2026-12-25T22:25:21.704Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:21.704Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:25.566Z",
+    "type": "message_end",
+    "role": "assistant",
+    "text": "No tasks to close out — all stage-2 requirements are satisfied. Requesting completion:"
+  },
+  {
+    "at": "2026-12-25T22:25:25.567Z",
+    "type": "tool_execution_start",
+    "tool": "update_goal"
+  },
+  {
+    "at": "2026-12-25T22:25:34.353Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:34.356Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:34.356Z",
+    "type": "tool_execution_end",
+    "tool": "update_goal"
+  },
+  {
+    "at": "2026-12-25T22:25:34.356Z",
+    "type": "message_end",
+    "role": "toolResult"
+  },
+  {
+    "at": "2026-12-25T22:25:34.357Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:34.362Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:34.362Z",
+    "type": "extension_ui_request",
+    "method": "notify",
+    "message": "Goal archived.\nFile: .pi/goals/archived/goal_2026122522253435_my3k5oxd-fl9qjj.md",
+    "notifyType": "info"
+  },
+  {
+    "at": "2026-12-25T22:25:34.362Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:34.362Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:34.362Z",
+    "type": "extension_ui_request",
+    "method": "setWidget"
+  },
+  {
+    "at": "2026-12-25T22:25:34.362Z",
+    "type": "turn_end"
+  },
+  {
+    "at": "2026-12-25T22:25:34.366Z",
+    "type": "agent_end"
+  },
+  {
+    "at": "2026-12-25T22:25:34.368Z",
+    "type": "message_end",
+    "role": "custom"
+  },
+  {
+    "at": "2026-12-25T22:25:34.368Z",
+    "type": "message_end",
+    "role": "custom"
+  },
+  {
+    "at": "2026-12-25T22:25:34.368Z",
+    "type": "agent_settled"
+  },
+  {
+    "at": "2026-12-25T22:25:34.388Z",
+    "type": "extension_ui_request",
+    "method": "notify",
+    "message": "Dialectic complete: Read input.txt. Compute the greatest common divisor and least common multiple o… (d-20261225T222359-c6c974c6)",
+    "notifyType": "info"
+  },
+  {
+    "at": "2026-12-25T22:25:34.493Z",
+    "type": "extension_ui_request",
+    "method": "setWidget"
+  },
+  {
+    "at": "2026-12-25T22:25:34.505Z",
+    "type": "extension_ui_request",
+    "method": "setWidget"
+  },
+  {
+    "at": "2026-12-25T22:25:34.505Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:34.505Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:34.505Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:34.505Z",
+    "type": "extension_ui_request",
+    "method": "setWidget"
+  },
+  {
+    "at": "2026-12-25T22:25:34.505Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:34.664Z",
+    "type": "extension_ui_request",
+    "method": "setStatus"
+  },
+  {
+    "at": "2026-12-25T22:25:34.665Z",
+    "type": "extension_ui_request",
+    "method": "setWidget"
+  }
+]

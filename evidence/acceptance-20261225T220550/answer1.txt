@@ -1,0 +1,15 @@
+Input numbers: 84, 36, 17, 29
+
+GCD(84, 36):
+84 = 2 x 2 x 3 x 7
+36 = 2 x 2 x 3 x 3
+Common factors: 2 x 2 x 3 = 12
+GCD = 12
+
+LCM(84, 36):
+LCM = (84 x 36) / GCD = 3024 / 12 = 252
+LCM = 252
+
+Sum of all four numbers:
+84 + 36 + 17 + 29 = 166
+Sum = 166

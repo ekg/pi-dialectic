@@ -1,0 +1,13 @@
+{
+  "maxStages": 2,
+  "requireAudit": true,
+  "discoveryProtocol": true,
+  "allowDeterministicFallback": true,
+  "maxDerivationAttempts": 2,
+  "transitionDelayMs": 75,
+  "dialectician": {
+    "provider": "lunaroute",
+    "model": "deepseek-4.1-flash-1214",
+    "thinkingLevel": "high"
+  }
+}

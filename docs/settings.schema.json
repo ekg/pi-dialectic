@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pi-dialectic.local/settings.schema.json",
+  "title": "pi-dialectic settings",
+  "description": "Settings for the pi-dialectic package. Project settings at .pi/pi-dialectic-settings.json override global settings at <pi agent dir>/pi-dialectic-settings.json leaf by leaf.",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional path or URL of this schema for editor validation."
+    },
+    "maxStages": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 2,
+      "description": "Number of stages (pi-goal-x goals) in a dialectical chain."
+    },
+    "requireAudit": {
+      "type": "boolean",
+      "default": true,
+      "description": "Require an independent approved pi-goal-x completion audit before advancing a stage."
+    },
+    "discoveryProtocol": {
+      "type": "boolean",
+      "default": true,
+      "description": "Append the dialectic discovery protocol to stage objectives."
+    },
+    "allowDeterministicFallback": {
+      "type": "boolean",
+      "default": true,
+      "description": "Allow a deterministic derivation built from discoveries when model derivation fails."
+    },
+    "maxDerivationAttempts": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4,
+      "default": 2,
+      "description": "Maximum model attempts (initial call plus JSON repair retries) for a stage derivation."
+    },
+    "transitionDelayMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000,
+      "default": 75,
+      "description": "Delay in milliseconds between stage completion and transition work."
+    },
+    "dialectician": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Optional explicit model choice for the dialectician; omitted leaves use the active session model.",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Provider id to use for the dialectician model call."
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Model id to use for the dialectician model call; must resolve unambiguously when provider is omitted."
+        },
+        "thinkingLevel": {
+          "type": "string",
+          "enum": ["off", "minimal", "low", "medium", "high", "xhigh", "max"],
+          "description": "Thinking level passed to the dialectician model call."
+        }
+      }
+    }
+  }
+}

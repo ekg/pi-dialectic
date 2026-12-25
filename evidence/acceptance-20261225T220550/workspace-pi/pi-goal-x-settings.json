@@ -1,0 +1,5 @@
+{
+  "provider": "lunaroute",
+  "model": "deepseek-4.1-flash-1214",
+  "thinkingLevel": "medium"
+}
