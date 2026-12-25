@@ -346,7 +346,9 @@ Schema:
 - `transitionDelayMs`: integer 0..5000, default 75.
 - `dialectician.provider/model/thinkingLevel`: optional explicit model choice.
   If omitted, the active session model is used. If only a model is given, it
-  must resolve unambiguously.
+  must resolve unambiguously. Selection is also available per session via
+  `/dialectic-model`, per run via `/dialectic --model ...`, and via the agent
+  tools `dialectic_configure` / `dialectic_start`.
 - Environment overrides for automation:
   `PI_DIALECTIC_MAX_STAGES`, `PI_DIALECTIC_REQUIRE_AUDIT`,
   `PI_DIALECTIC_ALLOW_DETERMINISTIC_FALLBACK`,
@@ -363,8 +365,12 @@ still applies. Settings are snapshotted into each run at creation.
 ## 6. Commands
 
 - `/dialectic <objective>` (alias of `/dialectic-start`): start a dialectic run.
-  Supports optional leading `--stages N`. Refuses if an active run exists.
-- `/dialectic-start <objective>`: start a run.
+  Supports optional leading `--stages N`, `--model provider/model[:thinking]`,
+  `--provider P`, and `--thinking LEVEL` flags. Refuses if an active run exists.
+- `/dialectic-start <objective>`: start a run (same flags as `/dialectic`).
+- `/dialectic-model [provider/model[:thinking]]`: show or set the dialectician
+  model for the current session; `--project` or `--global` persists to settings
+  files, `--thinking LEVEL` overrides thinking, and `--reset` clears.
 - `/dialectic-status`: show active and recent run status, stage phases, goal
   ids, audit verdicts, and recovery counts.
 - `/dialectic-list`: list runs.

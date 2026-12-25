@@ -1,6 +1,7 @@
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
+import { atomicWriteJsonSync, readJsonFileSync } from "./fs-atomic.ts";
 import type {
   DialecticRun,
   DialecticRunConfig,
@@ -357,6 +358,63 @@ export function toRunConfig(settings: DialecticSettings): DialecticRunConfig {
     transitionDelayMs: settings.transitionDelayMs,
     dialectician: { ...settings.dialectician },
   };
+}
+
+export type DialecticianSettingsScope = "project" | "global";
+
+function cleanDialecticianConfig(config: DialecticianConfig): DialecticianConfig {
+  const out: DialecticianConfig = {};
+  const provider = asNonEmptyString(config.provider);
+  const model = asNonEmptyString(config.model);
+  const thinkingLevel = asThinkingLevel(config.thinkingLevel);
+  if (provider !== undefined) out.provider = provider;
+  if (model !== undefined) out.model = model;
+  if (thinkingLevel !== undefined) out.thinkingLevel = thinkingLevel;
+  return out;
+}
+
+/**
+ * Replace or clear the `dialectician` block in a project/global settings file,
+ * preserving all other keys. Passing `null` removes the block.
+ */
+export function saveDialecticianConfig(
+  cwd: string,
+  scope: DialecticianSettingsScope,
+  dialectician: DialecticianConfig | null,
+  opts: SettingsPathOptions = {},
+): { file: string; dialectician?: DialecticianConfig } {
+  const files = settingsPaths(cwd, opts);
+  const file = scope === "project" ? files.project : files.global;
+  const existing = readJsonFileSync<unknown>(file);
+  const layer: Record<string, unknown> = isPlainObject(existing) ? structuredClone(existing) : {};
+  if (dialectician === null) {
+    delete layer.dialectician;
+  } else {
+    const existingBlock = isPlainObject(layer.dialectician) ? layer.dialectician : {};
+    const merged: DialecticianConfig = {};
+    const existingProvider = asNonEmptyString(existingBlock.provider);
+    const existingModel = asNonEmptyString(existingBlock.model);
+    const existingThinking = asThinkingLevel(existingBlock.thinkingLevel);
+    if (existingProvider !== undefined) merged.provider = existingProvider;
+    if (existingModel !== undefined) merged.model = existingModel;
+    if (existingThinking !== undefined) merged.thinkingLevel = existingThinking;
+    const provider = asNonEmptyString(dialectician.provider);
+    const model = asNonEmptyString(dialectician.model);
+    const thinkingLevel = asThinkingLevel(dialectician.thinkingLevel);
+    if (provider !== undefined) merged.provider = provider;
+    if (model !== undefined) {
+      merged.model = model;
+      // Selecting a bare model clears a stale provider from the file.
+      if (provider === undefined) delete merged.provider;
+    }
+    if (thinkingLevel !== undefined) merged.thinkingLevel = thinkingLevel;
+    layer.dialectician = cleanDialecticianConfig(merged);
+  }
+  atomicWriteJsonSync(file, layer);
+  const stored = layer.dialectician;
+  return dialectician === null || !isPlainObject(stored)
+    ? { file }
+    : { file, dialectician: cleanDialecticianConfig(stored as DialecticianConfig) };
 }
 
 export function settingsSummary(settings: DialecticSettings): string {

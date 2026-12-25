@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 - 2026-12-25
+
+- Dialectician model can be selected in the opening prompt
+  (`/dialectic --model provider/model[:thinking] ...`), via the
+  `/dialectic-model` command (session override, `--project`, `--global`,
+  `--reset`), by settings files, or by agent tools (`dialectic_configure`,
+  `dialectic_start`).
+- Per-run dialectician selection is snapshotted into `run.json` and shown in
+  `/dialectic-status`; bare model selections clear stale provider overrides.
+- Added command/parser/config tests for dialectician selection.
+
 ## 0.1.0 - 2026-12-25
 
 - Initial implementation of `pi-dialectic` as an installable Pi package.

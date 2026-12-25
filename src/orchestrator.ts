@@ -5,6 +5,7 @@ import type {
   DerivationModelCall,
   DialecticRun,
   DialecticSettings,
+  DialecticianConfig,
   DiscoveryBundle,
   GoalBridge,
   GoalBridgeSnapshot,
@@ -61,6 +62,8 @@ export interface StartRunInput {
   seedObjective: string;
   title?: string;
   maxStages?: number;
+  /** Per-run dialectician override merged over file settings. */
+  dialectician?: DialecticianConfig;
 }
 
 interface SpawnOutcome {
@@ -254,6 +257,16 @@ export class DialecticOrchestrator {
         ...loaded,
         dialectician: { ...loaded.dialectician },
       };
+      if (input.dialectician) {
+        const override = input.dialectician;
+        if (typeof override.provider === "string" && override.provider.trim()) settings.dialectician.provider = override.provider.trim();
+        if (typeof override.model === "string" && override.model.trim()) {
+          settings.dialectician.model = override.model.trim();
+          // Selecting a bare model without a provider replaces the previous provider.
+          if (typeof override.provider !== "string" || !override.provider.trim()) delete settings.dialectician.provider;
+        }
+        if (override.thinkingLevel !== undefined) settings.dialectician.thinkingLevel = override.thinkingLevel;
+      }
       if (input.maxStages !== undefined) {
         if (!Number.isInteger(input.maxStages) || input.maxStages < 1 || input.maxStages > 10) {
           throw new Error("maxStages must be an integer between 1 and 10.");

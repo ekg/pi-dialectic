@@ -19,9 +19,15 @@ function stageLine(stage: StageRecord): string {
 }
 
 export function formatRunStatus(run: DialecticRun): string {
+  const dj = run.settings?.dialectician;
+  const djLabel =
+    dj && (dj.provider || dj.model)
+      ? `${dj.provider ? `${dj.provider}/` : ""}${dj.model ?? "?"}${dj.thinkingLevel ? ` (thinking ${dj.thinkingLevel})` : ""}`
+      : "active session model";
   const lines = [
     `Dialectic ${run.runId} [${run.status}] — ${short(run.title, 100)}`,
     `  stages: ${run.activeStage}/${run.maxStages} · audit required: ${run.requireAudit ? "yes" : "no"} · recovery runs: ${run.recovery.count}`,
+    `  dialectician: ${djLabel}`,
     `  created: ${run.createdAt} · updated: ${run.updatedAt} · revision: ${run.revision}`,
   ];
   for (const stage of run.stages) lines.push(stageLine(stage));

@@ -58,11 +58,19 @@ In a trusted Pi session with `pi-goal-x` loaded:
 /dialectic Discover why the cache produces cross-tenant collisions and fix the cause.
 ```
 
-Or choose a chain length:
+Or choose a chain length and dialectician model in the opening prompt:
 
 ```text
-/dialectic --stages 3 Investigate the flaky test, resolve its root cause, and harden the suite.
+/dialectic --stages 3 --model lunaroute/deepseek-4.1-flash-1214:high Investigate the flaky test, resolve its root cause, and harden the suite.
 ```
+
+You can also choose models with:
+
+- `/dialectic-model <provider/model[:thinking]>` — session override for subsequent runs
+- `/dialectic-model --project <provider/model[:thinking]>` — save to project settings
+- `/dialectic-model --global <provider/model[:thinking]>` — save to global settings
+- `/dialectic-model --reset` (or `--project --reset` / `--global --reset`) — clear
+- Agent tools `dialectic_configure` and `dialectic_start` — when you ask the agent to choose a model or start a dialectic
 
 What happens next:
 
@@ -89,7 +97,8 @@ later approved completion on a rejection.
 | --- | --- |
 | `/dialectic <objective>` | Start a run (`--stages N` optional, default 2). |
 | `/dialectic-start <objective>` | Same as `/dialectic`. |
-| `/dialectic-status` | Show active run, stage phases, goal ids, audit verdicts, recoveries. |
+| `/dialectic-model [provider/model[:thinking]]` | Show/set the dialectician model for this session; add `--project`/`--global` to persist, `--reset` to clear. |
+| `/dialectic-status` | Show active run, dialectician, stage phases, goal ids, audit verdicts, recoveries. |
 | `/dialectic-list` | List runs in this workspace. |
 | `/dialectic-resume [runId]` | Run durable recovery immediately. |
 | `/dialectic-stop [runId]` | Stop orchestration without deleting the underlying goal. |
@@ -165,6 +174,20 @@ Project settings in `.pi/pi-dialectic-settings.json` override global settings in
 
 Without `dialectician` settings, the session's active model is used. Invalid
 values are ignored with a warning; missing files mean defaults.
+
+The dialectician model can be selected in four ways, with later sources
+overriding earlier leaves for a run:
+
+1. settings files (`dialectician` block)
+2. `/dialectic-model` session override
+3. `/dialectic-model --project|--global` persistence
+4. per-run opening-prompt flags (`--model provider/model[:thinking]`,
+   `--provider`, `--thinking`) or agent tools `dialectic_start` /
+   `dialectic_configure`
+
+Agent tool `dialectic_configure` sets/clears the selection (`scope: session`
+default, or `project`/`global`); `dialectic_start` starts a run with an optional
+per-run `provider`/`model`/`thinkingLevel`.
 
 ## Artifacts
 
