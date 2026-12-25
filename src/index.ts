@@ -3,7 +3,13 @@ import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-a
 import { RunStore } from "./journal.ts";
 import { EventBusGoalBridge } from "./goal-bridge.ts";
 import { DialecticOrchestrator } from "./orchestrator.ts";
-import { loadDialecticSettings, saveDialecticianConfig, THINKING_LEVELS } from "./config.ts";
+import {
+  loadDialecticSettings,
+  loadGoalAuditorConfig,
+  saveDialecticianConfig,
+  saveGoalAuditorConfig,
+  THINKING_LEVELS,
+} from "./config.ts";
 import type { DerivationModelCall, DerivationModelRequest, DialecticianConfig, ThinkingLevel } from "./types.ts";
 
 function debugLog(line: string): void {
@@ -54,10 +60,12 @@ export interface ParsedStartArgs {
   objective: string;
   maxStages?: number;
   dialectician?: DialecticianConfig;
+  worker?: ModelSpec;
+  auditor?: ModelSpec;
 }
 
 const START_USAGE =
-  "Usage: /dialectic [--stages N] [--model provider/model[:thinking]] [--provider P] [--thinking LEVEL] <objective>";
+  "Usage: /dialectic [--stages N] [--model provider/model[:thinking]] [--provider P] [--thinking LEVEL] [--worker provider/model[:thinking]] [--auditor provider/model[:thinking]] <objective>";
 
 export function parseStartArgs(rawArgs: string): ParsedStartArgs | { error: string } {
   let text = rawArgs.trim();
@@ -67,6 +75,8 @@ export function parseStartArgs(rawArgs: string): ParsedStartArgs | { error: stri
   let model: string | undefined;
   let modelThinking: ThinkingLevel | undefined;
   let explicitThinking: ThinkingLevel | undefined;
+  let worker: ModelSpec | undefined;
+  let auditor: ModelSpec | undefined;
 
   for (;;) {
     let match: RegExpExecArray | null;
@@ -100,6 +110,16 @@ export function parseStartArgs(rawArgs: string): ParsedStartArgs | { error: stri
       text = text.slice(match[0].length).trim();
       continue;
     }
+    if ((match = /^--(?:worker|worker-model)(?:=|\s+)(\S+)(?:\s+|$)/.exec(text))) {
+      worker = parseModelSpec(match[1]!);
+      text = text.slice(match[0].length).trim();
+      continue;
+    }
+    if ((match = /^--(?:auditor|auditor-model)(?:=|\s+)(\S+)(?:\s+|$)/.exec(text))) {
+      auditor = parseModelSpec(match[1]!);
+      text = text.slice(match[0].length).trim();
+      continue;
+    }
     if ((match = /^--([A-Za-z0-9-]+)/.exec(text))) {
       return { error: `Unknown option: --${match[1]}. ${START_USAGE}` };
     }
@@ -115,6 +135,8 @@ export function parseStartArgs(rawArgs: string): ParsedStartArgs | { error: stri
     objective: text,
     ...(maxStages !== undefined ? { maxStages } : {}),
     ...(Object.keys(dialectician).length > 0 ? { dialectician } : {}),
+    ...(worker ? { worker } : {}),
+    ...(auditor ? { auditor } : {}),
   };
 }
 
@@ -480,11 +502,98 @@ export default function piDialecticExtension(pi: ExtensionAPI): void {
     return Object.keys(merged).length > 0 ? merged : undefined;
   };
 
+  const applyWorkerSelection = async (
+    ctx: ExtensionContext,
+    config: DialecticianConfig,
+  ): Promise<{ ok: boolean; message: string }> => {
+    if (!config.provider && !config.model && config.thinkingLevel === undefined) {
+      return { ok: true, message: "Worker model unchanged." };
+    }
+    let resolved = ctx.model;
+    if (config.provider || config.model) {
+      resolved = resolveDialecticianModel(ctx, { ...(config.provider ? { provider: config.provider } : {}), ...(config.model ? { model: config.model } : {}) });
+      if (!resolved) {
+        return { ok: false, message: `Worker model not found or ambiguous: ${describeDialectician(config)}` };
+      }
+      const set = await pi.setModel(resolved);
+      if (!set) {
+        return { ok: false, message: `Pi has no configured auth for worker model: ${describeDialectician(config)}` };
+      }
+    }
+    if (config.thinkingLevel) pi.setThinkingLevel(config.thinkingLevel);
+    const label = resolved ? `${resolved.provider}/${resolved.id}` : "active session model";
+    return {
+      ok: true,
+      message: `Worker model set: ${label}${config.thinkingLevel ? ` (thinking ${config.thinkingLevel})` : ""}`,
+    };
+  };
+
+  const currentAuditorConfig = (ctx: ExtensionContext): DialecticianConfig => loadGoalAuditorConfig(ctx.cwd).config;
+
+  const applyAuditorSelection = (
+    ctx: ExtensionContext,
+    config: DialecticianConfig,
+    scope: "project" | "global" = "project",
+  ): { ok: boolean; message: string; file?: string } => {
+    const candidate = mergeDialecticianOverride(currentAuditorConfig(ctx), config);
+    const resolved = resolveDialecticianModel(ctx, candidate);
+    if (!resolved) {
+      return { ok: false, message: `Auditor model not found or ambiguous: ${describeDialectician(candidate)}` };
+    }
+    const saved = saveGoalAuditorConfig(ctx.cwd, scope, config);
+    return {
+      ok: true,
+      message: `Auditor model saved (${scope}): ${describeDialectician(saved.config ?? candidate)} in ${saved.file}`,
+      file: saved.file,
+    };
+  };
+
+  const configFromToolParams = (params: Record<string, unknown>): { config?: DialecticianConfig; error?: string } => {
+    let provider = typeof params.provider === "string" && params.provider.trim() ? params.provider.trim() : undefined;
+    let model = typeof params.model === "string" && params.model.trim() ? params.model.trim() : undefined;
+    let thinkingLevel: ThinkingLevel | undefined;
+    if (typeof params.thinkingLevel === "string" && params.thinkingLevel.trim()) {
+      const value = params.thinkingLevel.trim().toLowerCase();
+      if (!isThinkingLevel(value)) {
+        return { error: `Invalid thinkingLevel; use one of: ${THINKING_LEVELS.join(", ")}.` };
+      }
+      thinkingLevel = value;
+    }
+    if (model) {
+      const spec = parseModelSpec(model);
+      if (provider === undefined && spec.provider !== undefined) provider = spec.provider;
+      if (spec.model !== undefined) model = spec.model;
+      if (thinkingLevel === undefined && spec.thinkingLevel !== undefined) thinkingLevel = spec.thinkingLevel;
+    }
+    const config: DialecticianConfig = {};
+    if (provider !== undefined) config.provider = provider;
+    if (model !== undefined) config.model = model;
+    if (thinkingLevel !== undefined) config.thinkingLevel = thinkingLevel;
+    return { config };
+  };
+
   const startRunWithArgs = async (args: string, ctx: ExtensionContext): Promise<void> => {
     const parsed = parseStartArgs(args);
     if ("error" in parsed) {
       ctx.ui.notify(parsed.error, "warning");
       return;
+    }
+    const notes: string[] = [];
+    if (parsed.worker) {
+      const applied = await applyWorkerSelection(ctx, parsed.worker);
+      if (!applied.ok) {
+        ctx.ui.notify(applied.message, "warning");
+        return;
+      }
+      notes.push(applied.message);
+    }
+    if (parsed.auditor) {
+      const applied = applyAuditorSelection(ctx, parsed.auditor, "project");
+      if (!applied.ok) {
+        ctx.ui.notify(applied.message, "warning");
+        return;
+      }
+      notes.push(applied.message);
     }
     const dialectician = perRunDialectician(parsed.dialectician);
     const run = await ensureRuntime(ctx).start({
@@ -492,7 +601,11 @@ export default function piDialecticExtension(pi: ExtensionAPI): void {
       maxStages: parsed.maxStages,
       ...(dialectician ? { dialectician } : {}),
     });
-    ctx.ui.notify(`Dialectic run ${run.runId} created (dialectician: ${describeDialectician(run.settings.dialectician)}).`, "info");
+    const suffix = notes.length > 0 ? `\n${notes.join("\n")}` : "";
+    ctx.ui.notify(
+      `Dialectic run ${run.runId} created (dialectician: ${describeDialectician(run.settings.dialectician)}).${suffix}`,
+      "info",
+    );
   };
 
   register("dialectic", "Start a dialectical chain of independently audited pi-goal-x goals.", async (args, ctx) => {
@@ -550,68 +663,135 @@ export default function piDialecticExtension(pi: ExtensionAPI): void {
     ctx.ui.notify(`Saved dialectician model (${parsed.target}): ${describeDialectician(saved.dialectician ?? candidate)} in ${saved.file}`, "info");
   });
 
+  register("dialectic-worker", "Show or set the worker/executor model (the active Pi session model).", async (args, ctx) => {
+    const parsed = parseModelCommand(args);
+    if ("error" in parsed) {
+      ctx.ui.notify(parsed.error, "warning");
+      return;
+    }
+    if (parsed.target !== "session") {
+      ctx.ui.notify("Worker model is the active Pi session model; --project/--global are not supported. Use /model or /dialectic-worker provider/model[:thinking].", "warning");
+      return;
+    }
+    if (parsed.reset || parsed.show || !parsed.dialectician) {
+      const model = ctx.model;
+      ctx.ui.notify(
+        `Worker model: ${model ? `${model.provider}/${model.id}` : "unknown"} (thinking ${pi.getThinkingLevel()}).\nSet with /dialectic-worker provider/model[:thinking] (or /model).`,
+        "info",
+      );
+      return;
+    }
+    const result = await applyWorkerSelection(ctx, parsed.dialectician);
+    ctx.ui.notify(result.message, result.ok ? "info" : "warning");
+  });
+
+  register("dialectic-auditor", "Show or set the independent pi-goal-x auditor model (project default; --global optional).", async (args, ctx) => {
+    const parsed = parseModelCommand(args);
+    if ("error" in parsed) {
+      ctx.ui.notify(parsed.error, "warning");
+      return;
+    }
+    const scope = parsed.target === "global" ? "global" : "project";
+    if (parsed.reset) {
+      const saved = saveGoalAuditorConfig(ctx.cwd, scope, null);
+      ctx.ui.notify(`Removed auditor model settings from ${saved.file}. Effective: ${describeDialectician(currentAuditorConfig(ctx))}`, "info");
+      return;
+    }
+    if (parsed.show || !parsed.dialectician) {
+      const cfg = loadGoalAuditorConfig(ctx.cwd);
+      ctx.ui.notify(
+        `Auditor model: ${describeDialectician(cfg.config)}\nSet with /dialectic-auditor provider/model[:thinking] (writes ${cfg.files.project}); add --global for ${cfg.files.global}.`,
+        "info",
+      );
+      return;
+    }
+    const result = applyAuditorSelection(ctx, parsed.dialectician, scope);
+    ctx.ui.notify(result.message, result.ok ? "info" : "warning");
+  });
+
   pi.registerTool({
     name: "dialectic_configure",
-    label: "Configure dialectician model",
+    label: "Configure dialectic models",
     description:
-      "Set or clear the dialectician model used to derive the next objective in pi-dialectic runs. Use when the user asks to choose, change, or clear the model used for dialectic derivation. Default scope is this Pi session; scope 'project' or 'global' persists to settings files.",
+      "Set or clear models for pi-dialectic. role='dialectician' (default) selects the model that derives the next objective; role='worker' switches the active Pi session model used to execute pi-goal-x goal work; role='auditor' selects the independent pi-goal-x completion auditor model. Use when the user asks to choose, change, or clear a model for any of these roles. Scope 'session' applies to subsequent runs in this Pi session (for dialectician) or the active session model (for worker); scope 'project' or 'global' persists to settings files (for dialectician and auditor).",
     parameters: {
       type: "object",
       properties: {
+        role: { type: "string", enum: ["dialectician", "auditor", "worker"], description: "Which model role to configure (default dialectician)." },
         provider: { type: "string", description: "Provider id (e.g. lunaroute)." },
         model: { type: "string", description: "Model id, or provider/model[:thinking]." },
         thinkingLevel: { type: "string", enum: [...THINKING_LEVELS], description: "Optional thinking level." },
-        scope: { type: "string", enum: ["session", "project", "global"], description: "Where to apply the choice (default session)." },
-        clear: { type: "boolean", description: "Clear the dialectician selection instead of setting it." },
+        scope: { type: "string", enum: ["session", "project", "global"], description: "Where to apply the choice (default session; auditor defaults to project)." },
+        clear: { type: "boolean", description: "Clear the selection instead of setting it." },
       },
       additionalProperties: false,
     },
     async execute(_toolCallId: string, params: Record<string, unknown>, _signal: unknown, _onUpdate: unknown, ctx: ExtensionContext) {
+      const role = typeof params.role === "string" && ["dialectician", "auditor", "worker"].includes(params.role)
+        ? (params.role as "dialectician" | "auditor" | "worker")
+        : "dialectician";
       const scope = typeof params.scope === "string" && ["session", "project", "global"].includes(params.scope)
         ? (params.scope as "session" | "project" | "global")
         : "session";
+
+      if (role === "worker") {
+        if (params.clear === true) {
+          return { isError: true, content: [{ type: "text", text: "Worker model is the active Pi session model and cannot be cleared with this tool; switch with /model or set a new worker model." }], details: { ok: false, role } };
+        }
+        const parsed = configFromToolParams(params);
+        if (parsed.error) return { isError: true, content: [{ type: "text", text: parsed.error }], details: { ok: false, role } };
+        const config = parsed.config ?? {};
+        if (!config.provider && !config.model && !config.thinkingLevel) {
+          return { isError: true, content: [{ type: "text", text: "Provide provider, model, or thinkingLevel for the worker model." }], details: { ok: false, role } };
+        }
+        const applied = await applyWorkerSelection(ctx, config);
+        return applied.ok
+          ? { content: [{ type: "text", text: applied.message }], details: { ok: true, role, worker: { provider: ctx.model?.provider, model: ctx.model?.id, thinkingLevel: pi.getThinkingLevel() } } }
+          : { isError: true, content: [{ type: "text", text: applied.message }], details: { ok: false, role } };
+      }
+
+      if (role === "auditor") {
+        const auditorScope: "project" | "global" = scope === "global" ? "global" : "project";
+        if (params.clear === true) {
+          const saved = saveGoalAuditorConfig(ctx.cwd, auditorScope, null);
+          return { content: [{ type: "text", text: `Removed auditor model settings from ${saved.file}. Effective: ${describeDialectician(currentAuditorConfig(ctx))}` }], details: { ok: true, role, scope: auditorScope, file: saved.file } };
+        }
+        const parsed = configFromToolParams(params);
+        if (parsed.error) return { isError: true, content: [{ type: "text", text: parsed.error }], details: { ok: false, role } };
+        const config = parsed.config ?? {};
+        if (!config.provider && !config.model && !config.thinkingLevel) {
+          return { isError: true, content: [{ type: "text", text: "Provide provider, model, or thinkingLevel for the auditor model." }], details: { ok: false, role } };
+        }
+        const applied = applyAuditorSelection(ctx, config, auditorScope);
+        return applied.ok
+          ? { content: [{ type: "text", text: applied.message }], details: { ok: true, role, scope: auditorScope, file: applied.file } }
+          : { isError: true, content: [{ type: "text", text: applied.message }], details: { ok: false, role } };
+      }
+
       if (params.clear === true) {
         if (scope === "session") {
           dialecticianOverride = null;
-          return { content: [{ type: "text", text: `Cleared session dialectician override. Effective: ${describeDialectician(loadFileDialectician(ctx))}` }], details: { ok: true, scope } };
+          return { content: [{ type: "text", text: `Cleared session dialectician override. Effective: ${describeDialectician(loadFileDialectician(ctx))}` }], details: { ok: true, role, scope } };
         }
         const saved = saveDialecticianConfig(ctx.cwd, scope, null);
-        return { content: [{ type: "text", text: `Removed dialectician settings from ${saved.file}. Effective: ${describeDialectician(loadFileDialectician(ctx))}` }], details: { ok: true, scope, file: saved.file } };
+        return { content: [{ type: "text", text: `Removed dialectician settings from ${saved.file}. Effective: ${describeDialectician(loadFileDialectician(ctx))}` }], details: { ok: true, role, scope, file: saved.file } };
       }
-      let provider = typeof params.provider === "string" && params.provider.trim() ? params.provider.trim() : undefined;
-      let model = typeof params.model === "string" && params.model.trim() ? params.model.trim() : undefined;
-      let thinkingLevel: ThinkingLevel | undefined;
-      if (typeof params.thinkingLevel === "string" && params.thinkingLevel.trim()) {
-        const value = params.thinkingLevel.trim().toLowerCase();
-        if (!isThinkingLevel(value)) {
-          return { isError: true, content: [{ type: "text", text: `Invalid thinkingLevel; use one of: ${THINKING_LEVELS.join(", ")}.` }], details: { ok: false } };
-        }
-        thinkingLevel = value;
+      const parsed = configFromToolParams(params);
+      if (parsed.error) return { isError: true, content: [{ type: "text", text: parsed.error }], details: { ok: false, role } };
+      const requested = parsed.config ?? {};
+      if (!requested.provider && !requested.model && !requested.thinkingLevel) {
+        return { isError: true, content: [{ type: "text", text: "Provide provider, model, or thinkingLevel, or set clear=true." }], details: { ok: false, role } };
       }
-      if (model) {
-        const spec = parseModelSpec(model);
-        if (provider === undefined && spec.provider !== undefined) provider = spec.provider;
-        if (spec.model !== undefined) model = spec.model;
-        if (thinkingLevel === undefined && spec.thinkingLevel !== undefined) thinkingLevel = spec.thinkingLevel;
-      }
-      if (!provider && !model && !thinkingLevel) {
-        return { isError: true, content: [{ type: "text", text: "Provide provider, model, or thinkingLevel, or set clear=true." }], details: { ok: false } };
-      }
-      const requested: DialecticianConfig = {};
-      if (provider !== undefined) requested.provider = provider;
-      if (model !== undefined) requested.model = model;
-      if (thinkingLevel !== undefined) requested.thinkingLevel = thinkingLevel;
       const candidate = mergeDialecticianOverride(loadFileDialectician(ctx), requested);
-      const resolved = resolveDialecticianModel(ctx, candidate);
-      if (!resolved) {
-        return { isError: true, content: [{ type: "text", text: `Dialectician model is not available or ambiguous: ${describeDialectician(candidate)}` }], details: { ok: false } };
+      if (!resolveDialecticianModel(ctx, candidate)) {
+        return { isError: true, content: [{ type: "text", text: `Dialectician model is not available or ambiguous: ${describeDialectician(candidate)}` }], details: { ok: false, role } };
       }
       if (scope === "session") {
         dialecticianOverride = requested;
-        return { content: [{ type: "text", text: `Dialectician model set for this session: ${describeDialectician(candidate)}` }], details: { ok: true, scope, dialectician: candidate } };
+        return { content: [{ type: "text", text: `Dialectician model set for this session: ${describeDialectician(candidate)}` }], details: { ok: true, role, scope, dialectician: candidate } };
       }
       const saved = saveDialecticianConfig(ctx.cwd, scope, requested);
-      return { content: [{ type: "text", text: `Saved dialectician model (${scope}): ${describeDialectician(saved.dialectician ?? candidate)} in ${saved.file}` }], details: { ok: true, scope, file: saved.file, dialectician: saved.dialectician } };
+      return { content: [{ type: "text", text: `Saved dialectician model (${scope}): ${describeDialectician(saved.dialectician ?? candidate)} in ${saved.file}` }], details: { ok: true, role, scope, file: saved.file, dialectician: saved.dialectician } };
     },
   });
 
@@ -619,15 +799,18 @@ export default function piDialecticExtension(pi: ExtensionAPI): void {
     name: "dialectic_start",
     label: "Start dialectic",
     description:
-      "Start a pi-dialectic run when the user asks to run a dialectic: an autonomous chain of independently audited pi-goal-x goals whose next objective is derived from prior discoveries. Optionally select the dialectician model for this run.",
+      "Start a pi-dialectic run when the user asks to run a dialectic: an autonomous chain of independently audited pi-goal-x goals whose next objective is derived from prior discoveries. Can optionally select the worker/executor model, dialectician model, and independent pi-goal-x auditor model for this request.",
     parameters: {
       type: "object",
       properties: {
         objective: { type: "string", description: "Seed objective for stage 1." },
         maxStages: { type: "integer", minimum: 1, maximum: 10, description: "Number of dialectic stages (default 2)." },
+        worker: { type: "string", description: "Optional worker/executor model as provider/model[:thinking]; switches the active Pi session model before starting." },
         provider: { type: "string", description: "Optional dialectician provider for this run." },
         model: { type: "string", description: "Optional dialectician model (provider/model[:thinking] or model)." },
         thinkingLevel: { type: "string", enum: [...THINKING_LEVELS], description: "Optional dialectician thinking level." },
+        auditor: { type: "string", description: "Optional independent pi-goal-x auditor model as provider/model[:thinking]." },
+        auditorScope: { type: "string", enum: ["project", "global"], description: "Where to save the auditor model (default project)." },
       },
       required: ["objective"],
       additionalProperties: false,
@@ -641,25 +824,23 @@ export default function piDialecticExtension(pi: ExtensionAPI): void {
         if (!Number.isInteger(n) || n < 1 || n > 10) return { isError: true, content: [{ type: "text", text: "maxStages must be an integer from 1 to 10." }], details: { ok: false } };
         maxStages = n;
       }
-      let provider = typeof params.provider === "string" && params.provider.trim() ? params.provider.trim() : undefined;
-      let model = typeof params.model === "string" && params.model.trim() ? params.model.trim() : undefined;
-      let thinkingLevel: ThinkingLevel | undefined;
-      if (typeof params.thinkingLevel === "string" && params.thinkingLevel.trim()) {
-        const value = params.thinkingLevel.trim().toLowerCase();
-        if (!isThinkingLevel(value)) return { isError: true, content: [{ type: "text", text: `Invalid thinkingLevel; use one of: ${THINKING_LEVELS.join(", ")}.` }], details: { ok: false } };
-        thinkingLevel = value;
+      const notes: string[] = [];
+      if (typeof params.worker === "string" && params.worker.trim()) {
+        const parsed = parseModelSpec(params.worker);
+        const applied = await applyWorkerSelection(ctx, parsed);
+        if (!applied.ok) return { isError: true, content: [{ type: "text", text: applied.message }], details: { ok: false } };
+        notes.push(applied.message);
       }
-      if (model) {
-        const spec = parseModelSpec(model);
-        if (provider === undefined && spec.provider !== undefined) provider = spec.provider;
-        if (spec.model !== undefined) model = spec.model;
-        if (thinkingLevel === undefined && spec.thinkingLevel !== undefined) thinkingLevel = spec.thinkingLevel;
+      if (typeof params.auditor === "string" && params.auditor.trim()) {
+        const parsed = parseModelSpec(params.auditor);
+        const auditorScope: "project" | "global" = params.auditorScope === "global" ? "global" : "project";
+        const applied = applyAuditorSelection(ctx, parsed, auditorScope);
+        if (!applied.ok) return { isError: true, content: [{ type: "text", text: applied.message }], details: { ok: false } };
+        notes.push(applied.message);
       }
-      const requested: DialecticianConfig = {};
-      if (provider !== undefined) requested.provider = provider;
-      if (model !== undefined) requested.model = model;
-      if (thinkingLevel !== undefined) requested.thinkingLevel = thinkingLevel;
-      const dialectician = perRunDialectician(requested);
+      const parsedDialectician = configFromToolParams(params);
+      if (parsedDialectician.error) return { isError: true, content: [{ type: "text", text: parsedDialectician.error }], details: { ok: false } };
+      const dialectician = perRunDialectician(parsedDialectician.config ?? {});
       if (dialectician) {
         const candidate = mergeDialecticianOverride(loadFileDialectician(ctx), dialectician);
         if (!resolveDialecticianModel(ctx, candidate)) {
@@ -668,7 +849,8 @@ export default function piDialecticExtension(pi: ExtensionAPI): void {
       }
       try {
         const run = await ensureRuntime(ctx).start({ seedObjective: objective, maxStages, ...(dialectician ? { dialectician } : {}) });
-        return { content: [{ type: "text", text: `Started dialectic run ${run.runId} (dialectician: ${describeDialectician(run.settings.dialectician)}).` }], details: { ok: true, runId: run.runId, status: run.status } };
+        const suffix = notes.length > 0 ? ` ${notes.join(" ")}` : "";
+        return { content: [{ type: "text", text: `Started dialectic run ${run.runId} (dialectician: ${describeDialectician(run.settings.dialectician)}).${suffix}` }], details: { ok: true, runId: run.runId, status: run.status } };
       } catch (error) {
         return { isError: true, content: [{ type: "text", text: `Could not start dialectic: ${error instanceof Error ? error.message : String(error)}` }], details: { ok: false } };
       }

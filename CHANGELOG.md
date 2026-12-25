@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0 - 2026-12-25
+
+- Add independent worker/executor and pi-goal-x auditor model selection.
+- Opening-prompt flags: `--worker provider/model[:thinking]` and
+  `--auditor provider/model[:thinking]`.
+- Commands: `/dialectic-worker` (session model) and `/dialectic-auditor`
+  (project/global pi-goal-x settings).
+- Agent tools: `dialectic_configure` supports `role: dialectician|auditor|worker`;
+  `dialectic_start` supports `worker` and `auditor` per request.
+- Added config/parser tests for pi-goal-x auditor settings and worker/auditor
+  prompt parsing.
+
 ## 0.2.0 - 2026-12-25
 
 - Dialectician model can be selected in the opening prompt

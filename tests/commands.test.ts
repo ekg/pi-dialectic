@@ -10,7 +10,7 @@ import {
   parseModelSpec,
   parseStartArgs,
 } from "../src/index.ts";
-import { loadDialecticSettings, saveDialecticianConfig, settingsPaths } from "../src/config.ts";
+import { loadDialecticSettings, loadGoalAuditorConfig, saveDialecticianConfig, saveGoalAuditorConfig, settingsPaths } from "../src/config.ts";
 import { RunStore } from "../src/journal.ts";
 import { DialecticOrchestrator } from "../src/orchestrator.ts";
 import { FakeGoalBridge } from "./fake-bridge.ts";
@@ -60,6 +60,13 @@ test("parseStartArgs accepts model flags in any order and preserves explicit thi
     provider: "lunaroute",
     model: "deepseek-4.1-flash-1214",
   });
+
+  const roles = parseStartArgs("--worker lunaroute/deepseek-4.1-flash-1214:high --auditor lunaroute/glm-5.3:low --model lunaroute/glm-5.3:max Do work");
+  assert.ok(!("error" in roles));
+  assert.deepEqual(roles.worker, { provider: "lunaroute", model: "deepseek-4.1-flash-1214", thinkingLevel: "high" });
+  assert.deepEqual(roles.auditor, { provider: "lunaroute", model: "glm-5.3", thinkingLevel: "low" });
+  assert.deepEqual(roles.dialectician, { provider: "lunaroute", model: "glm-5.3", thinkingLevel: "max" });
+  assert.equal(roles.objective, "Do work");
 
   assert.ok("error" in parseStartArgs("--stages 2"));
   assert.ok("error" in parseStartArgs("--unknown x objective"));
@@ -196,4 +203,49 @@ test("orchestrator start snapshots per-run dialectician override over settings",
     model: "bare-model",
     thinkingLevel: "low",
   });
+});
+
+test("saveGoalAuditorConfig merges pi-goal-x auditor keys, preserves other settings, and can clear", (t) => {
+  const cwd = tempDir(t);
+  const opts = { env: {}, homeDir: cwd, agentDir: path.join(cwd, "agent") };
+  const files = {
+    project: path.join(cwd, ".pi", "pi-goal-x-settings.json"),
+    global: path.join(opts.agentDir, "pi-goal-x-settings.json"),
+  };
+  fs.mkdirSync(path.dirname(files.project), { recursive: true });
+  fs.writeFileSync(files.project, JSON.stringify({ maxAutonomousRuns: 7, dashboard: { mode: "line" } }));
+
+  let saved = saveGoalAuditorConfig(cwd, "project", { provider: "lunaroute", model: "deepseek-4.1-flash-1214", thinkingLevel: "medium" }, opts);
+  assert.equal(saved.file, files.project);
+  assert.deepEqual(loadGoalAuditorConfig(cwd, opts).config, {
+    provider: "lunaroute",
+    model: "deepseek-4.1-flash-1214",
+    thinkingLevel: "medium",
+  });
+  const projectJson = JSON.parse(fs.readFileSync(files.project, "utf8"));
+  assert.equal(projectJson.maxAutonomousRuns, 7);
+  assert.deepEqual(projectJson.dashboard, { mode: "line" });
+
+  saveGoalAuditorConfig(cwd, "project", { thinkingLevel: "high" }, opts);
+  assert.deepEqual(loadGoalAuditorConfig(cwd, opts).config, {
+    provider: "lunaroute",
+    model: "deepseek-4.1-flash-1214",
+    thinkingLevel: "high",
+  });
+
+  saveGoalAuditorConfig(cwd, "project", { model: "glm-5.3" }, opts);
+  assert.deepEqual(loadGoalAuditorConfig(cwd, opts).config, {
+    model: "glm-5.3",
+    thinkingLevel: "high",
+  });
+
+  saveGoalAuditorConfig(cwd, "global", { provider: "lunaroute", model: "glm-5.3" }, opts);
+  assert.equal(loadGoalAuditorConfig(cwd, opts).global.model, "glm-5.3");
+  assert.equal(loadGoalAuditorConfig(cwd, opts).config.model, "glm-5.3");
+
+  saveGoalAuditorConfig(cwd, "project", null, opts);
+  assert.deepEqual(loadGoalAuditorConfig(cwd, opts).config, { provider: "lunaroute", model: "glm-5.3" });
+  assert.equal(JSON.parse(fs.readFileSync(files.project, "utf8")).maxAutonomousRuns, 7);
+  saveGoalAuditorConfig(cwd, "global", null, opts);
+  assert.deepEqual(loadGoalAuditorConfig(cwd, opts).config, {});
 });

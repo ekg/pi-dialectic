@@ -417,6 +417,91 @@ export function saveDialecticianConfig(
     : { file, dialectician: cleanDialecticianConfig(stored as DialecticianConfig) };
 }
 
+export type GoalAuditorScope = "project" | "global";
+
+function goalSettingsFile(cwd: string, scope: GoalAuditorScope, opts: SettingsPathOptions = {}): string {
+  const env = opts.env ?? process.env;
+  const homeDir = opts.homeDir ?? os.homedir();
+  if (scope === "project") {
+    const override = asNonEmptyString(env.PI_GOAL_SETTINGS_FILE);
+    if (override) return path.isAbsolute(override) ? path.normalize(override) : path.resolve(cwd, override);
+    return path.resolve(cwd, ".pi", "pi-goal-x-settings.json");
+  }
+  const override = asNonEmptyString(env.PI_GOAL_GLOBAL_SETTINGS_FILE);
+  if (override) return path.isAbsolute(override) ? path.normalize(override) : path.resolve(homeDir, override);
+  return path.join(getAgentDir(opts), "pi-goal-x-settings.json");
+}
+
+function readAuditorBlock(file: string): DialecticianConfig {
+  const raw = readJsonFileSync<unknown>(file);
+  if (!isPlainObject(raw)) return {};
+  const out: DialecticianConfig = {};
+  const provider = asNonEmptyString(raw.provider);
+  const model = asNonEmptyString(raw.model);
+  const thinkingLevel = asThinkingLevel(raw.thinkingLevel);
+  if (provider !== undefined) out.provider = provider;
+  if (model !== undefined) out.model = model;
+  if (thinkingLevel !== undefined) out.thinkingLevel = thinkingLevel;
+  return out;
+}
+
+function mergeAuditorBlock(base: DialecticianConfig, override: DialecticianConfig): DialecticianConfig {
+  const merged: DialecticianConfig = { ...base };
+  if (override.provider !== undefined) merged.provider = override.provider;
+  if (override.model !== undefined) {
+    merged.model = override.model;
+    if (override.provider === undefined) delete merged.provider;
+  }
+  if (override.thinkingLevel !== undefined) merged.thinkingLevel = override.thinkingLevel;
+  return merged;
+}
+
+/** Read the effective pi-goal-x auditor model from global then project settings. */
+export function loadGoalAuditorConfig(
+  cwd: string,
+  opts: SettingsPathOptions = {},
+): {
+  config: DialecticianConfig;
+  project: DialecticianConfig;
+  global: DialecticianConfig;
+  files: { project: string; global: string };
+} {
+  const projectFile = goalSettingsFile(cwd, "project", opts);
+  const globalFile = goalSettingsFile(cwd, "global", opts);
+  const global = readAuditorBlock(globalFile);
+  const project = readAuditorBlock(projectFile);
+  return { config: mergeAuditorBlock(global, project), project, global, files: { project: projectFile, global: globalFile } };
+}
+
+/** Write pi-goal-x auditor keys (provider/model/thinkingLevel), preserving other keys. */
+export function saveGoalAuditorConfig(
+  cwd: string,
+  scope: GoalAuditorScope,
+  config: DialecticianConfig | null,
+  opts: SettingsPathOptions = {},
+): { file: string; config?: DialecticianConfig } {
+  const file = goalSettingsFile(cwd, scope, opts);
+  const existing = readJsonFileSync<unknown>(file);
+  const layer: Record<string, unknown> = isPlainObject(existing) ? structuredClone(existing) : {};
+  if (config === null) {
+    delete layer.provider;
+    delete layer.model;
+    delete layer.thinkingLevel;
+  } else {
+    const current = readAuditorBlock(file);
+    const merged = mergeAuditorBlock(current, config);
+    const cleaned = cleanDialecticianConfig(merged);
+    if (cleaned.provider !== undefined) layer.provider = cleaned.provider;
+    else delete layer.provider;
+    if (cleaned.model !== undefined) layer.model = cleaned.model;
+    else delete layer.model;
+    if (cleaned.thinkingLevel !== undefined) layer.thinkingLevel = cleaned.thinkingLevel;
+    else delete layer.thinkingLevel;
+  }
+  atomicWriteJsonSync(file, layer);
+  return { file, config: readAuditorBlock(file) };
+}
+
 export function settingsSummary(settings: DialecticSettings): string {
   const { provider, model, thinkingLevel } = settings.dialectician;
   const dialectician =

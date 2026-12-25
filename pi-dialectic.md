@@ -366,11 +366,17 @@ still applies. Settings are snapshotted into each run at creation.
 
 - `/dialectic <objective>` (alias of `/dialectic-start`): start a dialectic run.
   Supports optional leading `--stages N`, `--model provider/model[:thinking]`,
-  `--provider P`, and `--thinking LEVEL` flags. Refuses if an active run exists.
+  `--provider P`, `--thinking LEVEL`, `--worker provider/model[:thinking]`, and
+  `--auditor provider/model[:thinking]` flags. Refuses if an active run exists.
 - `/dialectic-start <objective>`: start a run (same flags as `/dialectic`).
 - `/dialectic-model [provider/model[:thinking]]`: show or set the dialectician
   model for the current session; `--project` or `--global` persists to settings
   files, `--thinking LEVEL` overrides thinking, and `--reset` clears.
+- `/dialectic-worker [provider/model[:thinking]]`: show or set the active Pi
+  session (worker/executor) model.
+- `/dialectic-auditor [provider/model[:thinking]]`: show or set the independent
+  pi-goal-x auditor model (project pi-goal-x settings by default; `--global`
+  optional; `--reset` clears the auditor model keys).
 - `/dialectic-status`: show active and recent run status, stage phases, goal
   ids, audit verdicts, and recovery counts.
 - `/dialectic-list`: list runs.

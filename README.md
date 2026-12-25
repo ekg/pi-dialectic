@@ -61,7 +61,7 @@ In a trusted Pi session with `pi-goal-x` loaded:
 Or choose a chain length and dialectician model in the opening prompt:
 
 ```text
-/dialectic --stages 3 --model lunaroute/deepseek-4.1-flash-1214:high Investigate the flaky test, resolve its root cause, and harden the suite.
+/dialectic --stages 3 --worker lunaroute/glm-5.3 --model lunaroute/deepseek-4.1-flash-1214:high --auditor lunaroute/glm-5.3:medium Investigate the flaky test, resolve its root cause, and harden the suite.
 ```
 
 You can also choose models with:
@@ -70,7 +70,9 @@ You can also choose models with:
 - `/dialectic-model --project <provider/model[:thinking]>` — save to project settings
 - `/dialectic-model --global <provider/model[:thinking]>` — save to global settings
 - `/dialectic-model --reset` (or `--project --reset` / `--global --reset`) — clear
-- Agent tools `dialectic_configure` and `dialectic_start` — when you ask the agent to choose a model or start a dialectic
+- `/dialectic-worker <provider/model[:thinking]>` — switch the active Pi session (worker) model
+- `/dialectic-auditor <provider/model[:thinking]>` — set the independent pi-goal-x auditor model (project by default, `--global` optional, `--reset` to clear)
+- Agent tools `dialectic_configure` (roles: `dialectician`, `auditor`, `worker`) and `dialectic_start` (optional `worker`, dialectician, and `auditor` models) — when you ask the agent to choose models or start a dialectic
 
 What happens next:
 
@@ -98,6 +100,8 @@ later approved completion on a rejection.
 | `/dialectic <objective>` | Start a run (`--stages N` optional, default 2). |
 | `/dialectic-start <objective>` | Same as `/dialectic`. |
 | `/dialectic-model [provider/model[:thinking]]` | Show/set the dialectician model for this session; add `--project`/`--global` to persist, `--reset` to clear. |
+| `/dialectic-worker [provider/model[:thinking]]` | Show/set the worker/executor model (active Pi session model). |
+| `/dialectic-auditor [provider/model[:thinking]]` | Show/set the independent pi-goal-x auditor model (project default; `--global`, `--reset`). |
 | `/dialectic-status` | Show active run, dialectician, stage phases, goal ids, audit verdicts, recoveries. |
 | `/dialectic-list` | List runs in this workspace. |
 | `/dialectic-resume [runId]` | Run durable recovery immediately. |
@@ -182,12 +186,19 @@ overriding earlier leaves for a run:
 2. `/dialectic-model` session override
 3. `/dialectic-model --project|--global` persistence
 4. per-run opening-prompt flags (`--model provider/model[:thinking]`,
-   `--provider`, `--thinking`) or agent tools `dialectic_start` /
-   `dialectic_configure`
+   `--provider`, `--thinking`, `--worker`, `--auditor`) or agent tools
+   `dialectic_start` / `dialectic_configure`
 
-Agent tool `dialectic_configure` sets/clears the selection (`scope: session`
-default, or `project`/`global`); `dialectic_start` starts a run with an optional
-per-run `provider`/`model`/`thinkingLevel`.
+Three independent roles:
+
+- **Worker/executor** — active Pi session model; select with `/model` or
+  `/dialectic-worker`, or `--worker` / `dialectic_start.worker`.
+- **Dialectician** — derives the next objective; select with
+  `/dialectic-model`, `--model`, or `dialectic_configure` / `dialectic_start`.
+- **Auditor** — `pi-goal-x`'s independent reviewer; select with
+  `/dialectic-auditor`, `--auditor`, or `dialectic_configure role=auditor` /
+  `dialectic_start.auditor`; stored in pi-goal-x settings (`provider`,
+  `model`, `thinkingLevel`).
 
 ## Artifacts
 

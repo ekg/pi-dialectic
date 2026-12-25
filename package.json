@@ -1,6 +1,6 @@
 {
   "name": "pi-dialectic",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Autonomous dialectical chains of independently audited pi-goal-x goals, with crash-safe transitions and recovery.",
   "license": "MIT",
   "author": "pi-dialectic contributors",
